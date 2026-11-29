@@ -1,0 +1,34 @@
+
+{
+  "expo": {
+    "name": "Safe Appliance Care",
+    "slug": "safe-appliance-care",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.safeappliancecare.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./android-icon-foreground.png",
+        "backgroundImage": "./android-icon-background.png",
+        "monochromeImage": "./android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./favicon.png"
+    },
+    "description": "Your Trusted Home Service Partner"
+  }
+}
