@@ -11,6 +11,7 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -28,6 +29,45 @@ const supabase = createClient(
     },
   }
 );
+
+function getCategoryImage(categoryName = '') {
+  const name = String(categoryName).toLowerCase();
+
+  if (name.includes('air') || name.includes('ac') || name.includes('cool'))
+    return require('./assets/ac-service.jpg');
+
+  if (name.includes('electric') || name.includes('wiring'))
+    return require('./assets/electrical-service.jpg');
+
+  if (name.includes('fan'))
+    return require('./assets/fan-service.jpg');
+
+  if (name.includes('fridge') || name.includes('refrigerator'))
+    return require('./assets/fridge-repair.jpg');
+
+  if (name.includes('clean'))
+    return require('./assets/home-cleaning.jpg');
+
+  if (name.includes('kitchen') || name.includes('appliance'))
+    return require('./assets/kitchen-appliances.jpg');
+
+  if (name.includes('microwave') || name.includes('oven'))
+    return require('./assets/microwave-oven.jpg');
+
+  if (name.includes('plumb') || name.includes('pipe'))
+    return require('./assets/plumbing-service.jpg');
+
+  if (name.includes('tv') || name.includes('television'))
+    return require('./assets/tv-repair.jpg');
+
+  if (name.includes('wash') || name.includes('laundry'))
+    return require('./assets/washing-machine.jpg');
+
+  if (name.includes('water') || name.includes('purif') || name.includes('filter'))
+    return require('./assets/water-purifier.jpg');
+
+  return require('./assets/other-services.jpg');
+}
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -488,11 +528,11 @@ export default function App() {
           contentContainerStyle={styles.loginContainer}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.logo}>SAFE</Text>
-
-          <Text style={styles.brand}>
-            Appliance Care
-          </Text>
+          <Image
+            source={require('./assets/safe-appliance-care-logo.png')}
+            style={styles.loginLogo}
+            resizeMode="contain"
+          />
 
           <Text style={styles.tagline}>
             Your Trusted Home Service Partner
@@ -603,10 +643,11 @@ export default function App() {
     >
       {/* HEADER */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>
-          Safe Appliance Care
-        </Text>
-
+        <Image
+          source={require('./assets/safe-appliance-care-logo.png')}
+          style={styles.headerLogo}
+          resizeMode="contain"
+        />
         <Text style={styles.headerSubtitle}>
           Your Trusted Home Service Partner
         </Text>
@@ -724,6 +765,18 @@ export default function App() {
       {activeTab === 'services' && (
         <>
           <View style={styles.section}>
+            <Image
+              source={require('./assets/home-banner.jpg')}
+              style={styles.homeBanner}
+              resizeMode="cover"
+            />
+
+            <Image
+              source={require('./assets/special-offer-poster.jpg')}
+              style={styles.offerPoster}
+              resizeMode="cover"
+            />
+
             <Text style={styles.heading}>
               Service Categories
             </Text>
@@ -763,15 +816,23 @@ export default function App() {
                   setSelectedCategory(cat.id)
                 }
               >
-                <Text
-                  style={[
-                    styles.categoryText,
-                    selectedCategory === cat.id &&
-                      styles.selectedText,
-                  ]}
-                >
-                  {cat.icon || '🔧'} {cat.name}
-                </Text>
+                <View style={styles.categoryRow}>
+                  <Image
+                    source={getCategoryImage(cat.name)}
+                    style={styles.categoryImage}
+                    resizeMode="cover"
+                  />
+
+                  <Text
+                    style={[
+                      styles.categoryText,
+                      selectedCategory === cat.id &&
+                        styles.selectedText,
+                    ]}
+                  >
+                    {cat.icon || '🔧'} {cat.name}
+                  </Text>
+                </View>
               </TouchableOpacity>
             ))}
           </View>
@@ -1153,11 +1214,44 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F7F6',
   },
 
-  logo: {
-    fontSize: 38,
-    fontWeight: 'bold',
-    color: '#087F5B',
-    textAlign: 'center',
+  loginLogo: {
+    width: 210,
+    height: 125,
+    alignSelf: 'center',
+    marginBottom: 12,
+  },
+
+  headerLogo: {
+    width: 190,
+    height: 90,
+    alignSelf: 'center',
+  },
+
+  homeBanner: {
+    width: '100%',
+    height: 170,
+    borderRadius: 12,
+    marginBottom: 14,
+  },
+
+  offerPoster: {
+    width: '100%',
+    height: 145,
+    borderRadius: 12,
+    marginBottom: 18,
+  },
+
+  categoryRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+
+  categoryImage: {
+    width: 64,
+    height: 58,
+    borderRadius: 8,
+    backgroundColor: '#E8EFEB',
   },
 
   brand: {
@@ -1176,8 +1270,8 @@ const styles = StyleSheet.create({
 
   header: {
     backgroundColor: '#087F5B',
-    padding: 25,
-    paddingTop: 40,
+    padding: 18,
+    paddingTop: 35,
   },
 
   headerTitle: {
@@ -1322,9 +1416,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#DCE5E1',
-    borderRadius: 8,
-    padding: 13,
-    marginBottom: 8,
+    borderRadius: 10,
+    padding: 9,
+    marginBottom: 9,
   },
 
   categoryText: {
